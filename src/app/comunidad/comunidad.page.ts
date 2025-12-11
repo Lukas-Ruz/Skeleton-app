@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { BandasSqlite } from '../services/bandas-sqlite';
 import { Lista } from '../models/lista.model';
-import { Servicio } from '../services/servicio';
 
 @Component({
   selector: 'app-comunidad',
@@ -9,14 +8,12 @@ import { Servicio } from '../services/servicio';
   styleUrls: ['./comunidad.page.scss'],
   standalone: false,
 })
-export class ComunidadPage implements OnInit{
-  lista: Lista[] = [];
+export class ComunidadPage {
+  bandas: Lista[] = [];
 
-  constructor(private router: Router,
-              private servicio: Servicio) { }
+  constructor(private bandasDb: BandasSqlite) {}
 
-  ngOnInit(): void {
-      this.lista  = this.servicio.getLista();
+  async ionViewWillEnter() {
+    this.bandas = await this.bandasDb.getAllBands();
   }
-
 }

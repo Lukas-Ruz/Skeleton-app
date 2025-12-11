@@ -1,37 +1,40 @@
 <!-- Menu lateral para perfil de usuario -->
-<ion-menu side="start" contentId="main-content">
+<ion-menu
+  *ngIf="isLoggedIn"
+  side="start"
+  contentId="main-content"
+  (ionWillOpen)="refreshMenu()"
+  [disabled]="!isLoggedIn"
+  [swipeGesture]="isLoggedIn"
+>
   <ion-header>
     <ion-toolbar>
-      <ion-title>Hola, Nombre de usuario </ion-title>
-      <!-- Personaliza con el nombre del usuario -->
+      <ion-title>Hola, {{ userName || userEmail || 'Usuario' }}</ion-title>
     </ion-toolbar>
   </ion-header>
+
   <ion-content class="ion-padding">
     <!-- Foto de perfil -->
     <ion-avatar style="margin: 10px auto; display: block">
-      <img src="" alt="Foto de perfil" />
-      <!-- Reemplaza con la URL de la foto del usuario -->
+      <img
+        [src]="photoUrl || '../assets/img/avatar.png'"
+        [alt]="userName || 'Foto de perfil'"
+      />
     </ion-avatar>
 
     <!-- Botón para acceder a la página de perfil -->
-    <ion-item button routerLink="/perfil">
+    <ion-item button routerLink="/perfil" routerDirection="forward" (click)="closeMenu()">
       <ion-icon name="person" slot="start"></ion-icon>
       <ion-label>Perfil de Usuario</ion-label>
     </ion-item>
 
-    <!-- Botón para acceder a la página de contactos -->
-    <ion-item button routerLink="/contactos">
-      <ion-icon name="people" slot="start"></ion-icon>
-      <ion-label>Contactos</ion-label>
-    </ion-item>
-
-    <div>
+    <div style="margin-top: 16px;">
       <!-- Botones al final: Cerrar sesión y Salir -->
-      <ion-button expand="block" color="danger">
+      <ion-button expand="block" color="danger" (click)="logout()">
         <ion-icon name="log-out" slot="end"></ion-icon>
         Cerrar Sesión
       </ion-button>
-      <ion-button expand="block" color="medium">
+      <ion-button expand="block" color="medium" (click)="exitApp()">
         <ion-icon name="close" slot="end"></ion-icon>
         Salir
       </ion-button>
@@ -39,10 +42,8 @@
   </ion-content>
 </ion-menu>
 
-<div class="ion-page" id="main-content"></div>
-
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-router-outlet id="main-content"></ion-router-outlet>
 
   <img
     #persiana
@@ -60,7 +61,8 @@
     "
   />
 
-  <ion-tabs>
+  <!-- Tabs solo visibles cuando hay sesión y cuando showTabs lo permite -->
+  <ion-tabs *ngIf="isLoggedIn && showTabs">
     <ion-tab-bar slot="bottom" color="light">
       <ion-tab-button (click)="navBiblioteca()" tab="biblioteca">
         <ion-icon name="library-outline"></ion-icon>
@@ -69,6 +71,10 @@
       <ion-tab-button (click)="navRegistrar()" tab="registrar">
         <ion-icon name="document-text-outline"></ion-icon>
         Registrar
+      </ion-tab-button>
+      <ion-tab-button (click)="navPublicar()" tab="publicar">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        Publicar
       </ion-tab-button>
       <ion-tab-button (click)="navComunidad()" tab="comunidad">
         <ion-icon name="earth-outline"></ion-icon>

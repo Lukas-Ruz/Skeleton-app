@@ -1,13 +1,53 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>perfil</ion-title>
+    <ion-title>Perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">perfil</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content class="ion-text-center">
+      <ion-avatar style="width:112px;height:112px;margin:0 auto;">
+        <img [src]="fotoPreview || '../../assets/img/avatar.png'" alt="Foto de perfil" />
+      </ion-avatar>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+        <ion-button size="small" (click)="tomarFoto()">Tomar foto</ion-button>
+        <ion-button size="small" color="medium" (click)="elegirDeGaleria()">Elegir de galería</ion-button>
+        <ion-button size="small" fill="outline" color="danger" (click)="limpiarFoto()">Quitar foto</ion-button>
+      </div>
+      <ion-item lines="none">
+        <ion-label>Email</ion-label>
+        <ion-note slot="end">{{ email || 'No disponible' }}</ion-note>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-list>
+      <ion-item>
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input formControlName="nombre"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Apellido</ion-label>
+        <ion-input formControlName="apellido"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Fecha de nacimiento</ion-label>
+        <ion-input type="date" formControlName="fechaNacimiento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Ciudad</ion-label>
+        <ion-input formControlName="ciudad" #cityInput></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" type="submit" [disabled]="form.invalid || isSaving">
+      <ion-spinner slot="start" *ngIf="isSaving"></ion-spinner>
+      Guardar
+    </ion-button>
+  </form>
 </ion-content>

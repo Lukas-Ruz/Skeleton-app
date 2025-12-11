@@ -1,5 +1,65 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>buscar</ion-title>
-  </ion-toolbar>
-</ion-header>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Buscar Banda</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <!-- Toggle para tipo de búsqueda -->
+    <ion-segment [(ngModel)]="isSearchingById" (ionChange)="toggleSearchType()">
+      <ion-segment-button value="true">
+        <ion-label color="light">Por ID</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="false">
+        <ion-label color="light">Por Nombre</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Campo para ID -->
+    <ion-item *ngIf="isSearchingById">
+      <ion-label position="floating">ID de la banda</ion-label>
+      <ion-input [(ngModel)]="idText" type="number" placeholder="Ej: 1"></ion-input>
+    </ion-item>
+
+    <!-- Campo para nombre -->
+    <ion-item *ngIf="!isSearchingById">
+      <ion-label position="floating">Nombre de la banda</ion-label>
+      <ion-input [(ngModel)]="nameText" type="text" placeholder="Ej: Guns"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="buscar()">Buscar</ion-button>
+
+    <!-- Resultado por ID -->
+    <ion-card *ngIf="resultado">
+      <ion-card-header>
+        <ion-card-title>{{ resultado.nombre }} (ID: {{ resultado.id }})</ion-card-title>
+        <ion-card-subtitle>{{ resultado.estilo }} - {{ resultado.fechaInicio | date }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ resultado.descripcion }}</p>
+        <p><strong>Integrantes:</strong> {{ resultado.integrantes.join(', ') }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Resultados por nombre -->
+    <ion-list *ngIf="resultados.length > 0">
+      <ion-item *ngFor="let band of resultados">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ band.nombre }} (ID: {{ band.id }})</ion-card-title>
+            <ion-card-subtitle>{{ band.estilo }} - {{ band.fechaInicio | date }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ band.descripcion }}</p>
+            <p><strong>Integrantes:</strong> {{ band.integrantes.join(', ') }}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-item>
+    </ion-list>
+
+    <!-- No encontrado -->
+    <ion-text color="danger" *ngIf="notFound">
+      <p>No se encontraron bandas con ese criterio.</p>
+    </ion-text>
+  </ion-content>
+  
